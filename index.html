@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARA 3190 · Color Contrast Checker</title>
+<meta name="description" content="Check WCAG contrast ratios for text and background pairs.">
+<style>:root{--bg:#2e0f1e;--a1:#f472b6;--a2:#facc15;--ink:#fdf2f8;--paper:#471a30}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--a2)}header{padding:2rem 1rem 1rem;text-align:center;background:radial-gradient(60rem 20rem at 50% -5rem,var(--paper),transparent)}
+.icon{font-size:3rem}.kicker{letter-spacing:.18em;text-transform:uppercase;color:var(--a1);font-weight:700;font-size:.8rem}
+h1{margin:.2rem 0;font-size:clamp(1.6rem,5vw,2.6rem);overflow-wrap:break-word}.tag{color:var(--a1);font-weight:600}
+main{max-width:62rem;margin:0 auto;padding:1rem;display:grid;gap:1rem}
+section{background:var(--paper);border:1px solid color-mix(in srgb,var(--a1) 35%,transparent);border-radius:1rem;padding:1rem 1.2rem;min-width:0}
+button{background:var(--a1);color:#111;border:0;border-radius:.6rem;padding:.5rem .9rem;font-weight:700;cursor:pointer;margin:.2rem}
+button:hover{filter:brightness(1.1)}button.ghost{background:transparent;color:var(--a1);border:1px solid var(--a1)}
+input,textarea,select{width:100%;padding:.55rem;border-radius:.5rem;border:1px solid var(--a2);background:var(--bg);color:var(--ink);margin:.3rem 0}
+label{display:block;margin:.4rem 0}input[type=range],input[type=number],input[type=checkbox],input[type=radio],input[type=color]{width:auto}
+.langbar{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap}.langbar button[aria-pressed=true]{outline:3px solid var(--a2)}
+.big{font-size:1.35rem;font-weight:700}.mono{font-family:ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.bar{display:block;height:1rem;background:var(--bg);border-radius:1rem;overflow:hidden;flex:1}.bar>span{display:block;height:100%;background:var(--a1)}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.row>*{min-width:0}
+.grid2{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr))}
+.card{border:1px solid color-mix(in srgb,var(--a2) 45%,transparent);border-radius:.8rem;padding:.7rem .9rem;margin:.5rem 0}
+.chip{display:inline-block;border:1px solid var(--a1);color:var(--a1);border-radius:2rem;padding:.05rem .6rem;margin:.15rem;font-size:.85rem}
+.ok{color:#4ade80}.warn{color:#fbbf24}.err{color:#f87171}
+ul.clean{list-style:none;padding:0}ul.clean li{padding:.35rem 0;border-top:1px dashed color-mix(in srgb,var(--a1) 40%,transparent)}
+table{border-collapse:collapse;max-width:100%}td,th{padding:.3rem .6rem;border:1px solid var(--a2);overflow-wrap:anywhere}
+.diff-add{background:rgba(74,222,128,.18)}.diff-del{background:rgba(248,113,113,.18)}
+footer{text-align:center;padding:1.5rem 1rem;opacity:.9}
+body[data-layout=scroll] main{max-width:44rem}body[data-layout=dashboard] main{grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr))}
+body[data-layout=casefile] section{border-left:.5rem solid var(--a1);border-radius:.3rem}
+body[data-layout=timeline] section{border-radius:0 1.5rem 0 1.5rem}
+body[data-layout=steps] section{border-top:.5rem solid var(--a2)}
+</style>
+</head>
+<body data-layout="casefile">
+<header>
+<div class="icon" aria-hidden="true">🎨 ♿</div>
+<p class="kicker">ARA 3190 · 31xx · <span id="groupName"></span></p>
+<h1 id="agentName"></h1>
+<p class="tag" id="tagline"></p>
+<nav class="langbar" aria-label="Language">
+<button data-lang="en">English</button><button data-lang="pt">Português</button><button data-lang="es">Español</button>
+</nav>
+</header>
+<main>
+<section aria-labelledby="toolTitle"><h2 id="toolTitle"></h2><p id="toolDesc"></p><div id="tool" data-tool="ara3190"></div></section>
+<section aria-labelledby="tipsTitle"><h2 id="tipsTitle"></h2><ul class="clean" id="tips"></ul></section>
+<section aria-labelledby="notesTitle"><h2 id="notesTitle"></h2><textarea id="notes" rows="4"></textarea><p id="saved" aria-live="polite"></p></section>
+</main>
+<footer><p id="privacy"></p><p><a id="hubLink" href="https://github.com/allyxzs/ara3199"></a></p></footer>
+<script id="agent-data" type="application/json">{"repo": "ara3190", "num": 3190, "ui": {"en": {"tool": "Tool", "tips": "Field tips", "notes": "My notes", "notesPh": "Write notes — saved only in this browser…", "saved": "Saved locally", "language": "Language", "privacy": "Local-first: your data, notes and language preference live only in this browser (localStorage). No account, no tracking, nothing is sent anywhere.", "hub": "Family hub"}, "pt": {"tool": "Ferramenta", "tips": "Dicas de campo", "notes": "Minhas notas", "notesPh": "Escreva notas — salvas só neste navegador…", "saved": "Salvo localmente", "language": "Idioma", "privacy": "Local-first: seus dados, notas e preferência de idioma vivem só neste navegador (localStorage). Sem conta, sem rastreamento, nada é enviado a lugar algum.", "hub": "Hub da família"}, "es": {"tool": "Herramienta", "tips": "Consejos de campo", "notes": "Mis notas", "notesPh": "Escribe notas — guardadas solo en este navegador…", "saved": "Guardado localmente", "language": "Idioma", "privacy": "Local-first: tus datos, notas y preferencia de idioma viven solo en este navegador (localStorage). Sin cuenta, sin rastreo, nada se envía a ningún sitio.", "hub": "Centro de la familia"}}, "name": {"en": "Color Contrast Checker", "pt": "Verificador de Contraste de Cores", "es": "Verificador de Contraste de Colores"}, "tagline": {"en": "Check WCAG contrast ratios for text and background pairs.", "pt": "Confira razões de contraste WCAG para texto e fundo.", "es": "Comprueba ratios de contraste WCAG para texto y fondo."}, "group": {"en": "Accessibility", "pt": "Acessibilidade", "es": "Accesibilidad"}, "tips": {"en": ["Contrast is measurable — check it, do not guess.", "Descriptions help when they say what matters in the image.", "Fewer distractions is an accessibility feature too."], "pt": ["Contraste é mensurável — confira, não adivinhe.", "Descrições ajudam quando dizem o que importa na imagem.", "Menos distrações também é recurso de acessibilidade."], "es": ["El contraste es medible — compruébalo, no adivines.", "Las descripciones ayudan cuando dicen lo que importa en la imagen.", "Menos distracciones también es una función de accesibilidad."]}, "toolTitle": {"en": "Color Contrast Checker", "pt": "Verificador de contraste de cores", "es": "Verificador de contraste de colores"}, "toolDesc": {"en": "Check WCAG contrast between text and background colors with AA/AAA verdicts and a fix suggestion.", "pt": "Verifique o contraste WCAG entre texto e fundo com vereditos AA/AAA e sugestão de ajuste.", "es": "Verifique el contraste WCAG entre texto y fondo con veredictos AA/AAA y una sugerencia de ajuste."}, "toolJs": "\nconst STR={\nen:{fg:\"Text color\",bg:\"Background color\",swap:\"Swap colors\",ratio:\"Contrast ratio\",preview:\"The quick brown fox jumps over the lazy dog.\",previewBig:\"Large heading sample\",normal:\"Normal text\",large:\"Large text\",pass:\"Pass\",fail:\"Fail\",fix:\"Adjust text color until AA (normal)\",fixed:\"Adjusted to\",already:\"Already passes AA for normal text.\",noFix:\"Could not reach AA by lightening/darkening alone.\",lum:\"Relative luminance\",clear:\"Reset colors\"},\npt:{fg:\"Cor do texto\",bg:\"Cor de fundo\",swap:\"Trocar cores\",ratio:\"Razão de contraste\",preview:\"A raposa marrom rápida salta sobre o cão preguiçoso.\",previewBig:\"Exemplo de título grande\",normal:\"Texto normal\",large:\"Texto grande\",pass:\"Passa\",fail:\"Falha\",fix:\"Ajustar cor do texto até AA (normal)\",fixed:\"Ajustado para\",already:\"Já passa no AA para texto normal.\",noFix:\"Não foi possível atingir AA só clareando/escurecendo.\",lum:\"Luminância relativa\",clear:\"Redefinir cores\"},\nes:{fg:\"Color del texto\",bg:\"Color de fondo\",swap:\"Intercambiar colores\",ratio:\"Relación de contraste\",preview:\"El zorro marrón rápido salta sobre el perro perezoso.\",previewBig:\"Ejemplo de título grande\",normal:\"Texto normal\",large:\"Texto grande\",pass:\"Pasa\",fail:\"Falla\",fix:\"Ajustar color del texto hasta AA (normal)\",fixed:\"Ajustado a\",already:\"Ya pasa AA para texto normal.\",noFix:\"No se pudo alcanzar AA solo aclarando/oscureciendo.\",lum:\"Luminancia relativa\",clear:\"Restablecer colores\"}};\nconst s=STR[lang]||STR.en;\nconst esc=x=>String(x).replace(/[&<>\"']/g,c=>({\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",'\"':\"&quot;\",\"'\":\"&#39;\"}[c]));\nlet state={fg:\"#1a1a2e\",bg:\"#ffffff\"};\ntry{const v=JSON.parse(localStorage.getItem(NS+\"state\")||\"null\");if(v&&v.fg&&v.bg)state=v;}catch(e){}\nel.innerHTML='<div class=\"grid2\">'\n+'<div class=\"card\"><label>'+esc(s.fg)+'<br><input type=\"color\" id=\"fgc\"> <input class=\"mono\" id=\"fgh\" size=\"8\" maxlength=\"7\"><\/label><\/div>'\n+'<div class=\"card\"><label>'+esc(s.bg)+'<br><input type=\"color\" id=\"bgc\"> <input class=\"mono\" id=\"bgh\" size=\"8\" maxlength=\"7\"><\/label><\/div><\/div>'\n+'<div class=\"row\"><button type=\"button\" id=\"swap\">'+esc(s.swap)+'<\/button><button type=\"button\" id=\"fix\">'+esc(s.fix)+'<\/button><button type=\"button\" class=\"ghost\" id=\"reset\">'+esc(s.clear)+'<\/button><\/div>'\n+'<div id=\"prev\" class=\"card\" style=\"padding:1.2em;margin:.6em 0\"><div id=\"prevBig\" style=\"font-size:1.6em;font-weight:700\"><\/div><p id=\"prevTxt\"><\/p><\/div>'\n+'<p class=\"big mono\" id=\"ratio\"><\/p><div id=\"verdicts\"><\/div><p class=\"mono\" id=\"lum\"><\/p><p id=\"msg\" aria-live=\"polite\"><\/p>';\nconst $=id=>el.querySelector(\"#\"+id);\nfunction hexToRgb(h){h=h.replace(\"#\",\"\");if(h.length===3)h=h.split(\"\").map(c=>c+c).join(\"\");const n=parseInt(h,16);return[(n>>16)&255,(n>>8)&255,n&255];}\nfunction rgbToHex(r,g,b){return\"#\"+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,\"0\")).join(\"\");}\nfunction lum(h){const[r,g,b]=hexToRgb(h).map(v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});return 0.2126*r+0.7152*g+0.0722*b;}\nfunction ratio(a,b){const l1=lum(a),l2=lum(b);return(Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);}\nfunction valid(h){return/^#?[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$/.test(h.trim());}\nfunction norm(h){h=h.trim();if(h[0]!==\"#\")h=\"#\"+h;if(h.length===4)h=\"#\"+h.slice(1).split(\"\").map(c=>c+c).join(\"\");return h.toLowerCase();}\nfunction badge(label,ok){return'<span class=\"chip '+(ok?\"ok\":\"err\")+'\">'+esc(label)+\": \"+esc(ok?s.pass:s.fail)+\"<\/span> \";}\nfunction render(){\n  $(\"fgc\").value=state.fg;$(\"bgc\").value=state.bg;$(\"fgh\").value=state.fg;$(\"bgh\").value=state.bg;\n  const prev=$(\"prev\");prev.style.background=state.bg;prev.style.color=state.fg;\n  $(\"prevBig\").textContent=s.previewBig;$(\"prevTxt\").textContent=s.preview;\n  const r=ratio(state.fg,state.bg);\n  $(\"ratio\").textContent=s.ratio+\": \"+r.toFixed(2)+\" : 1\";\n  $(\"verdicts\").innerHTML=badge(\"AA \"+s.normal,r>=4.5)+badge(\"AAA \"+s.normal,r>=7)+badge(\"AA \"+s.large,r>=3)+badge(\"AAA \"+s.large,r>=4.5);\n  $(\"lum\").textContent=s.lum+\" — \"+s.fg+\": \"+lum(state.fg).toFixed(4)+\" · \"+s.bg+\": \"+lum(state.bg).toFixed(4);\n  try{localStorage.setItem(NS+\"state\",JSON.stringify(state));}catch(e){}\n}\n$(\"fgc\").addEventListener(\"input\",e=>{state.fg=e.target.value;render();});\n$(\"bgc\").addEventListener(\"input\",e=>{state.bg=e.target.value;render();});\n$(\"fgh\").addEventListener(\"change\",e=>{if(valid(e.target.value)){state.fg=norm(e.target.value);}render();});\n$(\"bgh\").addEventListener(\"change\",e=>{if(valid(e.target.value)){state.bg=norm(e.target.value);}render();});\n$(\"swap\").addEventListener(\"click\",()=>{const tmp=state.fg;state.fg=state.bg;state.bg=tmp;$(\"msg\").textContent=\"\";render();});\n$(\"reset\").addEventListener(\"click\",()=>{state={fg:\"#1a1a2e\",bg:\"#ffffff\"};$(\"msg\").textContent=\"\";render();});\n$(\"fix\").addEventListener(\"click\",()=>{\n  if(ratio(state.fg,state.bg)>=4.5){$(\"msg\").textContent=s.already;return;}\n  const[r,g,b]=hexToRgb(state.fg);\n  let best=null;\n  for(let i=1;i<=100;i++){const f=i/100;\n    const dark=rgbToHex(r*(1-f),g*(1-f),b*(1-f));\n    const light=rgbToHex(r+(255-r)*f,g+(255-g)*f,b+(255-b)*f);\n    if(ratio(dark,state.bg)>=4.5){best=dark;break;}\n    if(ratio(light,state.bg)>=4.5){best=light;break;}\n  }\n  if(best){state.fg=best;render();$(\"msg\").textContent=s.fixed+\" \"+best+\" (\"+ratio(state.fg,state.bg).toFixed(2)+\" : 1)\";}\n  else{$(\"msg\").textContent=s.noFix;}\n});\nrender();\n"}</script>
+<script>
+const DATA=JSON.parse(document.getElementById("agent-data").textContent);
+const NS=DATA.repo+":";
+let lang=localStorage.getItem(NS+"lang")||"en"; if(!DATA.ui[lang])lang="en";
+const $=s=>document.querySelector(s);
+function render(){
+ const t=DATA.ui[lang];document.documentElement.lang={en:"en",pt:"pt-BR",es:"es"}[lang];
+ document.title=`ARA ${DATA.num} · ${DATA.name[lang]}`;
+ $("#agentName").textContent=DATA.name[lang];
+ $("#groupName").textContent=DATA.group[lang];
+ $("#tagline").textContent=DATA.tagline[lang];
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false"));
+ $("#toolTitle").textContent=t.tool+" · "+DATA.toolTitle[lang];$("#toolDesc").textContent=DATA.toolDesc[lang];
+ $("#tipsTitle").textContent=t.tips;
+ $("#tips").innerHTML=DATA.tips[lang].map(x=>`<li>${x}</li>`).join("");
+ $("#notesTitle").textContent=t.notes;$("#notes").placeholder=t.notesPh;$("#privacy").textContent=t.privacy;
+ $("#hubLink").textContent=t.hub+" · ARA 3199";
+ const el=$("#tool");el.innerHTML="";(new Function("el","t","lang","NS",DATA.toolJs))(el,t,lang,NS);
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem(NS+"lang",lang);render();});
+const notes=$("#notes");notes.value=localStorage.getItem(NS+"notes")||"";
+notes.addEventListener("input",()=>{localStorage.setItem(NS+"notes",notes.value);$("#saved").textContent=DATA.ui[lang].saved+" ✓";});
+render();
+</script>
+</body>
+</html>
